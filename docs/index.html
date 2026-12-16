@@ -333,6 +333,15 @@
       flex-wrap: wrap;
     }
 
+    .card-bundle-link {
+      margin-left: auto;
+      font-size: 12px;
+      color: #58a6ff;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .card-bundle-link:hover { text-decoration: underline; }
+    .card-bundle-link + .card-jbang-btn { margin-left: 0; }
     .card-jbang-btn {
       margin-left: auto;
       padding: 4px 8px;
@@ -625,6 +634,16 @@
   const REPO  = 'ai-toolkit';
   const BRANCH = 'main';
 
+  // site-helpers:start
+  function githubTreeUrl(path) {
+    return `https://github.com/${OWNER}/${REPO}/tree/${BRANCH}/${path.split('/').map(encodeURIComponent).join('/')}`;
+  }
+
+  function githubBlobUrl(path) {
+    return `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/${path.split('/').map(encodeURIComponent).join('/')}`;
+  }
+  // site-helpers:end
+
   const TYPE_ICONS = {
     plugin: '🔌',
     recommended: '⭐',
@@ -866,6 +885,10 @@
         .map(type => `<span class="badge badge-${type}">${escapeHtml(type)}</span>`)
         .join('');
 
+      const bundleLink = plugin.type === 'plugin'
+        ? `<a class="card-bundle-link" href="${escapeHtml(githubTreeUrl(plugin.purpose))}" target="_blank" rel="noopener" title="Browse bundle contents on GitHub">View bundle</a>`
+        : '';
+
       const card = document.createElement('div');
       card.className = 'card';
       card.innerHTML = `
@@ -878,6 +901,7 @@
           <div class="card-badges">
             ${resourceBadges}
           </div>
+          ${bundleLink}
           <button class="purpose-jbang-btn card-jbang-btn" type="button" title="${escapeHtml(jbangCommandForPlugin(plugin.purpose))}">
             <span>Copy JBang</span>
           </button>
@@ -885,6 +909,8 @@
       `;
 
       card.addEventListener('click', () => openItem(plugin));
+
+      card.querySelector('.card-bundle-link')?.addEventListener('click', event => event.stopPropagation());
 
       const jbangBtn = card.querySelector('.card-jbang-btn');
       jbangBtn.addEventListener('click', async event => {
@@ -949,7 +975,9 @@
     typeBadges.innerHTML = (item.type === 'plugin' || item.type === 'recommended')
       ? item.types.map(type => `<span class="badge badge-${type}">${escapeHtml(type)}</span>`).join('')
       : '';
-    link.href = item.canonicalUrl || `https://github.com/${OWNER}/${REPO}/blob/${BRANCH}/${item.path}`;
+    link.href = item.type === 'plugin'
+      ? githubTreeUrl(item.purpose)
+      : item.canonicalUrl || githubBlobUrl(item.path);
     body.innerHTML = `<div class="state-msg"><div class="spinner"></div></div>`;
     copyBtn.disabled  = true;
     dlBtn.disabled    = true;
@@ -1190,7 +1218,7 @@
     const resourceList = item.resources
       .slice()
       .sort((a, b) => a.path.localeCompare(b.path))
-      .map(resource => `<li><code>${escapeHtml(resource.path)}</code></li>`)
+      .map(resource => `<li><a href="${escapeHtml(githubBlobUrl(resource.path))}" target="_blank" rel="noopener"><code>${escapeHtml(resource.path)}</code></a></li>`)
       .join('');
 
     return `
