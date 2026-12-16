@@ -341,8 +341,9 @@
       white-space: nowrap;
     }
     .card-bundle-link:hover { text-decoration: underline; }
+    .card-bundle-link + .card-jbang-btn { margin-left: 0; }
     .card-jbang-btn {
-      margin-left: 0;
+      margin-left: auto;
       padding: 4px 8px;
     }
 
@@ -884,6 +885,10 @@
         .map(type => `<span class="badge badge-${type}">${escapeHtml(type)}</span>`)
         .join('');
 
+      const bundleLink = plugin.type === 'plugin'
+        ? `<a class="card-bundle-link" href="${escapeHtml(githubTreeUrl(plugin.purpose))}" target="_blank" rel="noopener" title="Browse bundle contents on GitHub">View bundle</a>`
+        : '';
+
       const card = document.createElement('div');
       card.className = 'card';
       card.innerHTML = `
@@ -896,7 +901,7 @@
           <div class="card-badges">
             ${resourceBadges}
           </div>
-          <a class="card-bundle-link" href="${escapeHtml(githubTreeUrl(plugin.purpose))}" target="_blank" rel="noopener" title="Browse bundle contents on GitHub">View bundle</a>
+          ${bundleLink}
           <button class="purpose-jbang-btn card-jbang-btn" type="button" title="${escapeHtml(jbangCommandForPlugin(plugin.purpose))}">
             <span>Copy JBang</span>
           </button>
@@ -905,7 +910,7 @@
 
       card.addEventListener('click', () => openItem(plugin));
 
-      card.querySelector('.card-bundle-link').addEventListener('click', event => event.stopPropagation());
+      card.querySelector('.card-bundle-link')?.addEventListener('click', event => event.stopPropagation());
 
       const jbangBtn = card.querySelector('.card-jbang-btn');
       jbangBtn.addEventListener('click', async event => {
