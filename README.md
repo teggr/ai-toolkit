@@ -67,7 +67,7 @@ jbang AiToolkit.java install --target /tmp/copilot-resources discovery
 jbang AiToolkit.java install --global --force discovery
 ```
 
-See the install guide for recommended external skills such as `grill-me` and `show-me`: <https://teggr.github.io/ai-toolkit/install.html>.
+See the install guide for recommended external skills such as `grill-me`, `show-me`, and `deploy4j`: <https://teggr.github.io/ai-toolkit/install.html>.
 
 ### `uninstall <resource>` — Remove a bundled plugin or recommended skill
 
@@ -175,7 +175,6 @@ Resources are organized by **purpose** and then by **type** (`agents/`, `skills/
 | `discovery` | agent | `agents/discovery.md` | Discovery agent — clarifies goals, scope, dependencies, risks, and unknowns before planning |
 | `github-pr-review` | skill | `skills/github-pr-review/SKILL.md` | Invocable skill — six-step structured review for agent-generated PRs (CI, reuse, security, evidence) |
 | `github-pr-review` | instructions | `instructions/github-pr-review.md` | Copilot code review instructions — drop-in mechanical checks for every PR |
-| `deploy4j` | skill | `skills/deploy4j/SKILL.md` | Reference skill — deploy4j CLI install, init, config/secrets, setup, and deploy workflows |
 | `ai-toolkit` | skill | `skills/ai-toolkit/SKILL.md` | Optional manager skill — inspect, update, and reconcile toolkit-managed resources after bootstrap |
 | `create-new-plugin` | skill | `skills/create-new-plugin/SKILL.md` | Invocable skill — scaffold a new agent plugin with canonical agent plugin layout, templates, and validation checks |
 | `screaming-architecture` | skill | `skills/screaming-architecture/SKILL.md` | Invocable skill — design and review package-by-feature architecture (Screaming Architecture) |
@@ -201,14 +200,6 @@ An invocable VS Code skill for reviewing agent-generated pull requests. Guides t
 
 Copilot code review custom instructions that automate the mechanical checks on every pull request. Drop into `.github/copilot-instructions.md` or add via GitHub Repository Settings → Copilot → Code review → Custom instructions.
 
-
-## Deploy4j
-
-#### deploy4j
-
-**Path:** `deploy4j/skills/deploy4j/SKILL.md`
-
-Reference skill for [deploy4j](https://deploy4j.dev/) installation and operations. Covers CLI-first discovery of command usage, project initialization, config/secrets setup, first-time `setup`, and repeatable `deploy` workflows, with fallback to website docs when needed.
 
 ## AI Toolkit
 
@@ -242,7 +233,7 @@ Reference skill for working with the [j2html-toolkit](https://github.com/teggr/j
 
 ## Recommended external skills
 
-ai-toolkit also curates recommended external skills such as `grill-me` and `show-me`. For the canonical references and the synchronized source-native versus ai-toolkit install commands, see the install guide at <https://teggr.github.io/ai-toolkit/install.html>.
+ai-toolkit also curates recommended external skills such as `grill-me`, `show-me`, and `deploy4j`. For the canonical references and the synchronized source-native versus ai-toolkit install commands, see the install guide at <https://teggr.github.io/ai-toolkit/install.html>.
 
 ## References
 
