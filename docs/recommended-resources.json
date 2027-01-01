@@ -7,6 +7,10 @@
     {
       "id": "show-me",
       "path": "recommended/skills/show-me.md"
+    },
+    {
+      "id": "deploy4j",
+      "path": "recommended/skills/deploy4j.md"
     }
   ]
 }
